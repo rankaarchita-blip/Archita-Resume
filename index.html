@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archita Ranka — Brand Marketing Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1014;
+    --plum:#3d1029;
+    --plum-2:#54173a;
+    --paper:#f3ede4;
+    --paper-2:#eae2d4;
+    --rose:#e63971;
+    --gold:#c9a227;
+    --line: rgba(26,16,20,0.12);
+    --line-on-plum: rgba(243,237,228,0.18);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  a{color:inherit;}
+  .display{font-family:'Fraunces', serif;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+
+  ::selection{background:var(--rose); color:var(--paper);}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(61,16,41,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line-on-plum);
+    color:var(--paper);
+  }
+  .nav-inner{
+    max-width:1120px; margin:0 auto;
+    padding:14px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px;
+  }
+  .nav-mark{
+    font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem;
+    letter-spacing:0.01em;
+  }
+  .nav-mark span{color:var(--rose);}
+  .nav-links{display:flex; gap:22px; list-style:none; margin:0; padding:0; font-size:0.82rem;}
+  .nav-links a{
+    text-decoration:none; text-transform:uppercase; letter-spacing:0.08em;
+    opacity:0.75; transition:opacity .2s ease;
+    padding-bottom:3px; border-bottom:1px solid transparent;
+  }
+  .nav-links a:hover{opacity:1; border-bottom-color:var(--rose);}
+  .nav-cta{
+    font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em;
+    background:var(--rose); color:var(--paper);
+    padding:8px 16px; border-radius:100px; text-decoration:none;
+    white-space:nowrap;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .nav-cta:hover{background:var(--gold); transform:translateY(-1px);}
+  @media (max-width:760px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(1100px 480px at 82% -10%, rgba(230,57,113,0.35), transparent 60%),
+      radial-gradient(800px 400px at -10% 110%, rgba(201,162,39,0.25), transparent 60%),
+      linear-gradient(180deg, var(--plum), var(--plum-2));
+    color:var(--paper);
+    padding:96px 28px 70px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-inner{max-width:1120px; margin:0 auto; position:relative; z-index:2;}
+  .kicker{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'JetBrains Mono', monospace; font-size:0.78rem;
+    text-transform:uppercase; letter-spacing:0.14em;
+    color:var(--gold);
+    margin-bottom:22px;
+    opacity:0; transform:translateY(8px);
+    animation:riseIn .7s ease forwards;
+  }
+  .kicker::before{
+    content:''; width:7px; height:7px; border-radius:50%;
+    background:var(--rose); display:inline-block;
+    animation:pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.35;}}
+
+  .hero h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(2.6rem, 7vw, 5.4rem);
+    line-height:0.98;
+    margin:0 0 22px;
+    letter-spacing:-0.01em;
+    opacity:0; transform:translateY(14px);
+    animation:riseIn .8s ease .12s forwards;
+  }
+  .hero h1 em{
+    font-style:italic; font-weight:500; color:var(--rose);
+  }
+  .hero-sub{
+    max-width:640px;
+    font-size:1.08rem; line-height:1.6;
+    color:rgba(243,237,228,0.86);
+    margin:0 0 34px;
+    opacity:0; transform:translateY(14px);
+    animation:riseIn .8s ease .24s forwards;
+  }
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:12px;
+    opacity:0; transform:translateY(14px);
+    animation:riseIn .8s ease .36s forwards;
+  }
+  .pill{
+    font-size:0.82rem; padding:8px 15px; border-radius:100px;
+    border:1px solid var(--line-on-plum);
+    text-decoration:none; color:var(--paper);
+    display:inline-flex; align-items:center; gap:7px;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .pill:hover{border-color:var(--rose); background:rgba(230,57,113,0.14);}
+
+  @keyframes riseIn{ to{ opacity:1; transform:translateY(0); } }
+
+  /* ---------- STATS BILLBOARD (signature element) ---------- */
+  .billboard{
+    background:var(--ink);
+    color:var(--paper);
+    padding:6px 0;
+    overflow:hidden;
+    border-top:1px solid var(--line-on-plum);
+    border-bottom:1px solid var(--line-on-plum);
+  }
+  .stats-row{
+    max-width:1120px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(5, 1fr);
+    padding:34px 28px;
+  }
+  .stat{
+    padding:0 18px;
+    border-left:1px solid rgba(243,237,228,0.14);
+    text-align:left;
+  }
+  .stat:first-child{border-left:none;}
+  .stat-num{
+    font-family:'Fraunces', serif; font-weight:600;
+    font-size:clamp(1.6rem, 3vw, 2.5rem);
+    color:var(--gold);
+    line-height:1;
+  }
+  .stat-num .unit{font-size:0.55em; color:var(--rose); margin-left:2px;}
+  .stat-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em;
+    color:rgba(243,237,228,0.6);
+    margin-top:8px; line-height:1.4;
+  }
+  @media (max-width:900px){
+    .stats-row{grid-template-columns:repeat(2,1fr); gap:22px 0;}
+    .stat:nth-child(3){border-left:none;}
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{max-width:1120px; margin:0 auto; padding:88px 28px;}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.76rem; text-transform:uppercase; letter-spacing:0.14em;
+    color:var(--rose);
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:14px;
+  }
+  .eyebrow::after{content:''; flex:1; height:1px; background:var(--line);}
+  h2.section-title{
+    font-family:'Fraunces', serif; font-weight:600;
+    font-size:clamp(1.8rem, 4vw, 2.6rem);
+    margin:0 0 44px;
+    letter-spacing:-0.01em;
+  }
+
+  /* ---------- EXPERIENCE — campaign case cards ---------- */
+  .case{
+    display:grid; grid-template-columns:140px 1fr;
+    gap:28px;
+    padding:34px 0;
+    border-top:1px solid var(--line);
+    position:relative;
+  }
+  .case:last-child{border-bottom:1px solid var(--line);}
+  .case-period{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem; color:#7a6a63;
+    padding-top:4px;
+  }
+  .case-body{
+    border-left:3px solid var(--paper-2);
+    padding-left:26px;
+    transition:border-color .3s ease;
+  }
+  .case:hover .case-body{border-left-color:var(--rose);}
+  .case-role{
+    font-family:'Fraunces', serif; font-weight:600; font-style:italic;
+    font-size:1.4rem; margin:0 0 4px;
+  }
+  .case-org{
+    font-size:0.95rem; font-weight:600; color:var(--plum);
+    margin:0 0 16px;
+  }
+  .case-org span{font-weight:400; color:#7a6a63;}
+  .case ul{margin:0 0 18px; padding-left:18px;}
+  .case li{margin-bottom:9px; line-height:1.55; font-size:0.96rem;}
+  .chip-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.74rem; font-weight:500;
+    background:var(--paper-2);
+    color:var(--plum);
+    padding:5px 11px; border-radius:100px;
+    border:1px solid var(--line);
+  }
+  .chip.hot{background:var(--rose); color:var(--paper); border-color:var(--rose);}
+
+  @media (max-width:640px){
+    .case{grid-template-columns:1fr; gap:10px;}
+  }
+
+  /* ---------- SKILLS — hashtag tag cluster ---------- */
+  .skills-wrap{
+    background:var(--plum); color:var(--paper);
+    border-radius:22px;
+    padding:52px clamp(24px,4vw,56px);
+    position:relative; overflow:hidden;
+  }
+  .skills-wrap::before{
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(600px 300px at 90% 0%, rgba(230,57,113,0.25), transparent 60%);
+    pointer-events:none;
+  }
+  .skill-groups{display:grid; grid-template-columns:repeat(2,1fr); gap:30px 40px; position:relative; z-index:1;}
+  @media (max-width:700px){ .skill-groups{grid-template-columns:1fr;} }
+  .skill-group h3{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em;
+    color:var(--gold); margin:0 0 14px;
+  }
+  .tag-cluster{display:flex; flex-wrap:wrap; gap:9px;}
+  .tag{
+    font-size:0.86rem;
+    padding:7px 14px; border-radius:100px;
+    border:1px solid var(--line-on-plum);
+    transition:all .2s ease;
+    cursor:default;
+  }
+  .tag:hover{
+    background:var(--rose); border-color:var(--rose); transform:translateY(-2px);
+  }
+
+  /* ---------- BRAND MARQUEE ---------- */
+  .marquee-section{padding:70px 0; max-width:none;}
+  .marquee-section .eyebrow, .marquee-section h2{max-width:1120px; margin-left:auto; margin-right:auto; padding:0 28px;}
+  .marquee-mask{
+    width:100%; overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+    mask-image:linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+    margin-top:36px;
+  }
+  .marquee-track{
+    display:flex; width:max-content;
+    animation:scroll 32s linear infinite;
+  }
+  .marquee-track:hover{animation-play-state:paused;}
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  .brand-item{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+    font-size:1.5rem; color:var(--plum);
+    padding:0 34px; white-space:nowrap;
+    border-right:1px solid var(--line);
+    display:flex; align-items:center;
+  }
+  .brand-item:nth-child(3n+1){color:var(--rose);}
+  .brand-item:nth-child(3n+2){color:var(--gold);}
+
+  /* ---------- EDUCATION ---------- */
+  .edu-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+  @media (max-width:640px){ .edu-grid{grid-template-columns:1fr;} }
+  .edu-card{
+    border:1px solid var(--line); border-radius:16px;
+    padding:26px 24px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .edu-card:hover{transform:translateY(-3px); box-shadow:0 14px 30px -18px rgba(26,16,20,0.35);}
+  .edu-degree{font-family:'Fraunces', serif; font-weight:600; font-size:1.15rem; margin:0 0 6px;}
+  .edu-school{font-size:0.92rem; color:#5c4f49; margin:0 0 10px;}
+  .edu-year{font-family:'JetBrains Mono', monospace; font-size:0.76rem; color:var(--rose);}
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{
+    background:var(--ink); color:var(--paper);
+    padding:80px 28px 40px;
+  }
+  .footer-inner{max-width:1120px; margin:0 auto;}
+  .footer-cta{
+    font-family:'Fraunces', serif; font-weight:600;
+    font-size:clamp(1.8rem, 4.5vw, 3rem);
+    margin:0 0 30px; max-width:720px; line-height:1.1;
+  }
+  .footer-cta em{color:var(--rose); font-style:italic;}
+  .footer-links{display:flex; flex-wrap:wrap; gap:16px; margin-bottom:60px;}
+  .footer-links a{
+    text-decoration:none;
+    border:1px solid var(--line-on-plum);
+    padding:12px 22px; border-radius:100px;
+    font-size:0.9rem;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:background .2s ease, border-color .2s ease;
+  }
+  .footer-links a:hover{background:var(--rose); border-color:var(--rose);}
+  .footer-bottom{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    padding-top:26px; border-top:1px solid var(--line-on-plum);
+    font-size:0.78rem; color:rgba(243,237,228,0.5);
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  /* fade-up on scroll */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-mark">ARCHITA<span>·</span>RANKA</div>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#brands">Brands</a></li>
+      <li><a href="#education">Education</a></li>
+    </ul>
+    <a class="nav-cta" href="mailto:rankaarchita@gmail.com">Say Hello</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">Open to relocate · Mumbai</div>
+    <h1>Building brands<br>that people <em>actually</em><br>talk about.</h1>
+    <p class="hero-sub">Brand marketing professional with 6+ years across FMCG, D2C, wellness, fashion and hospitality — turning influencer partnerships, content strategy and campaign data into brand growth that shows up in the numbers.</p>
+    <div class="hero-meta">
+      <a class="pill" href="mailto:rankaarchita@gmail.com">✉ rankaarchita@gmail.com</a>
+      <a class="pill" href="tel:+917665265037">☎ +91 76652 65037</a>
+      <a class="pill" href="https://architaranka.my.canva.site/" target="_blank" rel="noopener">◆ Portfolio</a>
+      <a class="pill" href="https://in.linkedin.com/in/archita-ranka-5401bb16a" target="_blank" rel="noopener">in LinkedIn</a>
+      <span class="pill" style="cursor:default;">📍 Gurugram</span>
+    </div>
+  </div>
+</header>
+
+<div class="billboard">
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-num" data-count="6" data-suffix="+">0</div>
+      <div class="stat-label">Years in brand &amp; influencer marketing</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-count="18" data-suffix="+">0</div>
+      <div class="stat-label">Brands led across fashion &amp; FMCG</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-count="40" data-suffix="%">0</div>
+      <div class="stat-label">Follower growth, Greenhonchos</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-count="2.5" data-suffix="x">0</div>
+      <div class="stat-label">Engagement uplift via UGC framework</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-count="49" data-suffix="K">0</div>
+      <div class="stat-label">Followers grown, Moustache Escapes</div>
+    </div>
+  </div>
+</div>
+
+<section id="work" class="reveal">
+  <div class="eyebrow">Career</div>
+  <h2 class="section-title">Case files, not just job titles</h2>
+
+  <div class="case">
+    <div class="case-period">Dec 2024 —<br>Present</div>
+    <div class="case-body">
+      <p class="case-role">Social Media Strategist</p>
+      <p class="case-org">Ethics Group of Companies <span>— Gurugram</span></p>
+      <ul>
+        <li>Led digital-first marketing strategy for 5 FMCG &amp; OTC brands, aligning social, content, influencer and paid media with brand objectives.</li>
+        <li>Managed influencer partnerships and creator collaborations to build brand visibility and consumer trust.</li>
+        <li>Tracked campaign performance through analytics and KPI/ROI reporting to keep every campaign accountable.</li>
+      </ul>
+      <div class="chip-row">
+        <span class="chip hot">5 Brands</span>
+        <span class="chip">Influencer Strategy</span>
+        <span class="chip">Cross-functional Ops</span>
+        <span class="chip">ROI Reporting</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="case-period">Apr 2024 —<br>Jul 2024</div>
+    <div class="case-body">
+      <p class="case-role">Assistant Manager – Marketing</p>
+      <p class="case-org">Otipy Fresh <span>— Gurugram</span></p>
+      <ul>
+        <li>Planned campaign-led content calendars aligned with brand strategy and business objectives.</li>
+        <li>Drove paid awareness campaigns that grew community by 30%+ in 3 months.</li>
+        <li>Onboarded and managed 15+ influencers within a ₹5L monthly budget, holding the line on brand-fit and quality.</li>
+        <li>Supported the AV Cart initiative with integrated online and on-ground activations.</li>
+      </ul>
+      <div class="chip-row">
+        <span class="chip hot">+30% Community</span>
+        <span class="chip">15+ Influencers</span>
+        <span class="chip">₹5L Budget</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="case-period">Sep 2022 —<br>Mar 2024</div>
+    <div class="case-body">
+      <p class="case-role">Lead – Online Branding</p>
+      <p class="case-org">Greenhonchos <span>— Noida</span></p>
+      <ul>
+        <li>Led online brand marketing for 9+ fashion and lifestyle brands — strategy, execution and reporting end to end.</li>
+        <li>Planned and executed 8+ integrated social media campaigns across platforms.</li>
+        <li>Pivoted from product-only content to brand storytelling and UGC, delivering 40% follower growth and 2–2.5x engagement uplift.</li>
+        <li>Managed influencer and paid media budgets of ₹4–5L/month and presented insights in client pitches.</li>
+      </ul>
+      <div class="chip-row">
+        <span class="chip hot">40% Follower Growth</span>
+        <span class="chip hot">2–2.5x Engagement</span>
+        <span class="chip">9+ Brands</span>
+        <span class="chip">Client Pitches</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="case-period">Jul 2021 —<br>Sep 2022</div>
+    <div class="case-body">
+      <p class="case-role">Social Media Manager</p>
+      <p class="case-org">Moustache Escapes <span>— Jaipur</span></p>
+      <ul>
+        <li>Owned social media end-to-end, growing followers from 27K to 49K in 12 months.</li>
+        <li>Ran brand partnerships, experiential campaigns, sponsorship activations and customer engagement programs.</li>
+        <li>Built partnerships with 30+ travel and lifestyle influencers to widen brand reach.</li>
+      </ul>
+      <div class="chip-row">
+        <span class="chip hot">27K → 49K Followers</span>
+        <span class="chip">30+ Influencers</span>
+        <span class="chip">Experiential Campaigns</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="case-period">Nov 2019 —<br>Jun 2021</div>
+    <div class="case-body">
+      <p class="case-role">Management Trainee</p>
+      <p class="case-org">Mahindra Holidays &amp; Resorts <span>— Jaipur</span></p>
+      <ul>
+        <li>Built foundational experience in hospitality marketing, client servicing and brand communications.</li>
+      </ul>
+      <div class="chip-row">
+        <span class="chip">Hospitality Marketing</span>
+        <span class="chip">Client Servicing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <div class="eyebrow">Toolkit</div>
+  <h2 class="section-title">What's in the brief</h2>
+  <div class="skills-wrap">
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h3>Strategy</h3>
+        <div class="tag-cluster">
+          <span class="tag">Social Media Strategy</span>
+          <span class="tag">Brand Campaign Planning</span>
+          <span class="tag">Content Calendar Management</span>
+          <span class="tag">Consumer Insights</span>
+          <span class="tag">Content Strategy</span>
+          <span class="tag">Integrated Marketing Campaigns</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Influencer</h3>
+        <div class="tag-cluster">
+          <span class="tag">Influencer Marketing</span>
+          <span class="tag">Creator Partnerships</span>
+          <span class="tag">Budget Management</span>
+          <span class="tag">ROI Tracking</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Performance</h3>
+        <div class="tag-cluster">
+          <span class="tag">Paid Social Campaigns</span>
+          <span class="tag">Meta Ads Manager</span>
+          <span class="tag">KPI Monitoring</span>
+          <span class="tag">ROI Tracking</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Tools &amp; Soft Skills</h3>
+        <div class="tag-cluster">
+          <span class="tag">Sprout Social</span>
+          <span class="tag">AI-Assisted Content</span>
+          <span class="tag">Canva</span>
+          <span class="tag">Google Analytics</span>
+          <span class="tag">Client Presentations</span>
+          <span class="tag">Creative Briefing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="brands" class="marquee-section reveal">
+  <div class="eyebrow">Portfolio</div>
+  <h2 class="section-title">Notable brands worked with</h2>
+  <div class="marquee-mask">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+</section>
+
+<section id="education" class="reveal">
+  <div class="eyebrow">Foundation</div>
+  <h2 class="section-title">Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <p class="edu-degree">PGDM — Marketing &amp; Digital Marketing</p>
+      <p class="edu-school">Jagan Institute of Management Studies, Jaipur</p>
+      <p class="edu-year">2018 – 2020</p>
+    </div>
+    <div class="edu-card">
+      <p class="edu-degree">B.Com — Bachelor of Commerce</p>
+      <p class="edu-school">Kanoria PG Mahila Mahavidyalaya, Jaipur</p>
+      <p class="edu-year">2015 – 2018</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <p class="footer-cta">Planning the next brand campaign? <em>Let's talk.</em></p>
+    <div class="footer-links">
+      <a href="mailto:rankaarchita@gmail.com">✉ rankaarchita@gmail.com</a>
+      <a href="tel:+917665265037">☎ +91 76652 65037</a>
+      <a href="https://architaranka.my.canva.site/" target="_blank" rel="noopener">◆ Portfolio site</a>
+      <a href="https://in.linkedin.com/in/archita-ranka-5401bb16a" target="_blank" rel="noopener">in LinkedIn</a>
+    </div>
+    <div class="footer-bottom">
+      <span>Archita Ranka — Brand Marketing &amp; Influencer Strategy</span>
+      <span>Gurugram, India · Open to relocate to Mumbai</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Marquee brand list
+  const brands = ["Sabhyata Clothing","Forever New","Monte Carlo","Otipy Fresh","Nakpro Nutrition","Estele","House of Aldeno","Me N Moms India","Siyarams Online","Moustache Escapes","Purvaja","Underjeans","Tulips Hygiene","WaterAid India","Truthful Treats","Recovr India","NUOLYF","Kaari Tales"];
+  const track = document.getElementById('marqueeTrack');
+  const doubled = brands.concat(brands);
+  track.innerHTML = doubled.map(b => `<span class="brand-item">${b}</span>`).join('');
+
+  // Count-up stats
+  const statEls = document.querySelectorAll('.stat-num');
+  const animateCount = (el) => {
+    const target = parseFloat(el.getAttribute('data-count'));
+    const suffix = el.getAttribute('data-suffix') || '';
+    const isDecimal = target % 1 !== 0;
+    const duration = 1400;
+    const start = performance.now();
+    function tick(now){
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = target * eased;
+      el.textContent = (isDecimal ? val.toFixed(1) : Math.round(val)) ;
+      el.innerHTML = (isDecimal ? val.toFixed(1) : Math.round(val)) + '<span class="unit">' + suffix + '</span>';
+      if(p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  };
+
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        animateCount(entry.target);
+        statObserver.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.5});
+  statEls.forEach(el => statObserver.observe(el));
+
+  // Reveal on scroll
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+</script>
+
+</body>
+</html>
